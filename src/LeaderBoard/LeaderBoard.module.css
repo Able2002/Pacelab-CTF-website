@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+* {
+  font-family: "Montserrat", sans-serif !important;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.outer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #000;
+  color: rgb(168, 242, 166);
+}
+
+.container {
+  margin-top: 6rem;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "individual"
+    "graph";
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.tableBox {
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  padding: 1rem;
+  width: 100%;
+  max-height: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tableWrapper {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(168, 242, 166) transparent;
+}
+
+.tableWrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tableWrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tableWrapper::-webkit-scrollbar-thumb {
+  background: rgb(168, 242, 166);
+  border-radius: 4px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  color: rgb(168, 242, 166);
+  font-size: clamp(0.8rem, 1.8vw, 1rem);
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.4);
+  word-break: break-word;
+}
+
+.table th {
+  border-bottom: 2px solid rgb(168, 242, 166);
+  position: sticky;
+  top: 0;
+  background: #000;
+  z-index: 1;
+}
+
+.title {
+  font-size: clamp(1rem, 2.2vw, 1.4rem);
+  margin-bottom: 0.6rem;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: clamp(0.9rem, 1.8vw, 1.2rem);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.graphBox {
+  background: rgba(0, 255, 255, 0.05);
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  padding: 1rem;
+  width: 100%;
+  grid-area: graph;
+  overflow: hidden;
+}
+
+.graphScroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+}
+
+.graphInner {
+  min-width: 100%;
+  display: inline-block;
+}
+
+.container > .tableBox {
+  grid-area: individual;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "individual"
+      "graph";
+  }
+  .tableBox {
+    max-height: 350px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    margin-top: 4rem;
+    gap: 1rem;
+    padding: 0.5rem;
+  }
+  .title {
+    font-size: 0.95rem;
+  }
+  .subtitle {
+    font-size: 0.85rem;
+  }
+  .table th,
+  .table td {
+    padding: 0.4rem;
+    font-size: 0.8rem;
+  }
+  .tableBox {
+    max-height: 300px;
+  }
+  .graphInner {
+    min-width: 600px;
+  }
+}
